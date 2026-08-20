@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Payment;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Property;
+use App\Models\Contract;
 class OwnerDashboardController extends Controller
 {
     public function index()
@@ -44,5 +45,22 @@ class OwnerDashboardController extends Controller
                             ->paginate(15);
 
         return view('owner.payments', compact('payments'));
+    }
+
+    public function contracts()
+    {
+        $owner = Auth::user()->owner;
+
+        $contracts = Contract::whereHas('property', fn ($q) => $q->where('owner_id', $owner->id))
+            ->with(['property', 'tenant'])
+            ->latest('start_date')
+            ->paginate(15);
+
+        return view('owner.contracts', compact('contracts'));
+    }
+
+    public function profile()
+    {
+        return view('owner.profile', ['owner' => Auth::user()->owner]);
     }
 }

@@ -10,6 +10,8 @@ use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Client\ClientDashboardController;
 use App\Http\Controllers\Client\PropertyRequestController;
 use App\Http\Controllers\Owner\OwnerRequestController;
+use App\Http\Controllers\Owner\OwnerRequestResponseController;
+use App\Http\Controllers\Owner\CreateOwnerPropertyController;
 
 Route::view('/', 'welcome')->name('home');
 
@@ -76,11 +78,21 @@ Route::middleware(['auth', 'owner'])
     ->name('owner.')
     ->group(function () {
         Route::get('/dashboard', [OwnerDashboardController::class, 'index'])->name('dashboard');
+        Route::get('/properties', [OwnerDashboardController::class, 'properties'])->name('properties');
+        Route::get('/properties/create', [CreateOwnerPropertyController::class, 'create'])->name('properties.create');
+        Route::post('/properties', [CreateOwnerPropertyController::class, 'store'])->name('properties.store');
+        Route::get('/payments', [OwnerDashboardController::class, 'payments'])->name('payments');
+        Route::get('/contracts', [OwnerDashboardController::class, 'contracts'])->name('contracts');
+        Route::get('/profile', [OwnerDashboardController::class, 'profile'])->name('profile');
             
             Route::get('/demandes', [OwnerRequestController::class, 'index'])->name('requests.index');
             
             Route::post('/demandes/{propertyRequest}/avancer', [OwnerRequestController::class, 'advance'])->name('requests.advance');
     });
+
+Route::get('/owner/demandes/{propertyRequest}/{action}', [OwnerRequestResponseController::class, 'respond'])
+    ->middleware('signed')
+    ->name('owner.requests.respond');
 
 Route::middleware(['auth', 'tenant'])
     ->prefix('tenant')

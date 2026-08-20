@@ -33,17 +33,24 @@
                 <i class="bi bi-grid"></i> Tableau de bord
             </a>
             <span class="nav-group-label">Gestion</span>
-            <a href="" class="nav-link ">
+            <a href="{{ route('owner.properties') }}" class="nav-link {{ request()->routeIs('owner.properties') ? 'active' : '' }}">
                 <i class="bi bi-houses"></i> Mes biens
             </a>
-            <a href="" class="nav-link ">
+            <a href="{{ route('owner.properties.create') }}" class="nav-link {{ request()->routeIs('owner.properties.create') ? 'active' : '' }}">
+                <i class="bi bi-plus-square"></i> Ajouter un bien
+            </a>
+            <a href="{{ route('owner.contracts') }}" class="nav-link {{ request()->routeIs('owner.contracts') ? 'active' : '' }}">
                 <i class="bi bi-file-earmark-text"></i> Contrats
             </a>
-            <a href="" class="nav-link ">
+            <a href="{{ route('owner.requests.index') }}" class="nav-link {{ request()->routeIs('owner.requests.*') ? 'active' : '' }}">
+                <i class="bi bi-inbox"></i> Demandes reçues
+            </a>
+            <a href="{{ route('owner.payments') }}" class="nav-link {{ request()->routeIs('owner.payments') ? 'active' : '' }}">
                 <i class="bi bi-cash-coin"></i> Paiements
             </a>
 
             <span class="nav-group-label">Compte</span>
+            <a href="{{ route('owner.profile') }}" class="nav-link {{ request()->routeIs('owner.profile') ? 'active' : '' }}">
                 <i class="bi bi-person"></i> Profil
             </a>
         </nav>

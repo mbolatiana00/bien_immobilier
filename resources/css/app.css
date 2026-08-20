@@ -1,0 +1,46 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+:root {
+    /* Palette Cadastre — navy / brass-gold */
+    --navy: #1B2635;
+    --navy-deep: #121A26;
+    --brass: #C9A24B;
+    --brass-light: #E4C97A;
+    --ivory: #F7F5F0;
+    --line: #E2DED4;
+    --text-dark: #22262E;
+    --text-muted: #6B6F76;
+
+    /* Fonts */
+    --font-serif: 'Fraunces', serif;
+    --font-sans: 'Inter', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+}
+
+body {
+    font-family: var(--font-sans);
+    color: var(--text-dark);
+    background-color: var(--ivory);
+}
+
+h1, h2, h3, h4, .font-serif {
+    font-family: var(--font-serif);
+}
+
+.font-mono {
+    font-family: var(--font-mono);
+}
+
+/* Bouton principal — brass gold */
+.btn-brass {
+    background-color: var(--brass);
+    border-color: var(--brass);
+    color: var(--navy-deep);
+    font-weight: 600;
+}
+
+.btn-brass:hover {
+    background-color: var(--brass-light);
+    border-color: var(--brass-light);
+    color: var(--navy-deep);
+}
